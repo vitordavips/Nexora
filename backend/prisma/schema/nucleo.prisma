@@ -1,0 +1,79 @@
+// Módulo Núcleo: usuários, setores, sessões e auditoria.
+
+enum Perfil {
+  GERENTE_ADM
+  COORD_RH
+  COORD_COMPRAS
+  COORD_AREA
+  DIRETOR
+}
+
+model Setor {
+  id        Int       @id @default(autoincrement())
+  /// Código do centro de custo (ex.: PROD-SMT).
+  codigo    String    @unique @db.VarChar(30)
+  nome      String    @db.VarChar(120)
+  ativo     Boolean   @default(true)
+  criadoEm  DateTime  @default(now())
+  atualizadoEm DateTime @updatedAt
+
+  usuarios  Usuario[]
+
+  @@map("setor")
+}
+
+model Usuario {
+  id               Int       @id @default(autoincrement())
+  nome             String    @db.VarChar(120)
+  email            String    @unique @db.VarChar(160)
+  senhaHash        String    @db.VarChar(255)
+  perfil           Perfil
+  setorId          Int?
+  ativo            Boolean   @default(true)
+  tentativasFalhas Int       @default(0)
+  bloqueadoAte     DateTime?
+  criadoEm         DateTime  @default(now())
+  atualizadoEm     DateTime  @updatedAt
+
+  setor          Setor?         @relation(fields: [setorId], references: [id])
+  refreshTokens  RefreshToken[]
+  auditorias     Auditoria[]
+
+  @@index([setorId])
+  @@map("usuario")
+}
+
+model RefreshToken {
+  id         Int       @id @default(autoincrement())
+  usuarioId  Int
+  /// SHA-256 do token. O token em si só existe no cookie do cliente.
+  tokenHash  String    @unique @db.Char(64)
+  expiraEm   DateTime
+  revogadoEm DateTime?
+  criadoEm   DateTime  @default(now())
+
+  usuario    Usuario   @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+
+  @@index([usuarioId])
+  @@map("refresh_token")
+}
+
+model Auditoria {
+  id         BigInt    @id @default(autoincrement())
+  usuarioId  Int?
+  entidade   String    @db.VarChar(60)
+  entidadeId String    @db.VarChar(40)
+  /// CRIAR | ATUALIZAR | DESATIVAR | LOGIN | LOGOUT | ...
+  acao       String    @db.VarChar(30)
+  antes      Json?
+  depois     Json?
+  ip         String?   @db.VarChar(45)
+  criadoEm   DateTime  @default(now())
+
+  usuario    Usuario?  @relation(fields: [usuarioId], references: [id])
+
+  @@index([entidade, entidadeId])
+  @@index([usuarioId])
+  @@index([criadoEm])
+  @@map("auditoria")
+}
