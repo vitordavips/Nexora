@@ -1,0 +1,38 @@
+<mat-toolbar class="topo">
+  <span class="marca">Nexora</span>
+  <span class="espaco"></span>
+  <span class="usuario">
+    <strong>{{ auth.usuario()?.nome }}</strong>
+    <small>{{ perfil() }}</small>
+  </span>
+  <a mat-icon-button routerLink="/conta/senha" aria-label="Trocar senha" title="Trocar senha">
+    <mat-icon>key</mat-icon>
+  </a>
+  <button mat-icon-button (click)="auth.sair()" aria-label="Sair" title="Sair">
+    <mat-icon>logout</mat-icon>
+  </button>
+</mat-toolbar>
+
+<mat-sidenav-container class="corpo">
+  <mat-sidenav mode="side" opened class="menu">
+    <mat-nav-list>
+      @for (item of itens(); track item.rotulo) {
+        @if (item.rota) {
+          <a mat-list-item [routerLink]="item.rota" routerLinkActive="ativo">
+            <mat-icon matListItemIcon>{{ item.icone }}</mat-icon>
+            <span matListItemTitle>{{ item.rotulo }}</span>
+          </a>
+        } @else {
+          <a mat-list-item disabled title="Disponível em breve">
+            <mat-icon matListItemIcon>{{ item.icone }}</mat-icon>
+            <span matListItemTitle>{{ item.rotulo }}</span>
+            <span matListItemLine>Em breve</span>
+          </a>
+        }
+      }
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <router-outlet />
+  </mat-sidenav-content>
+</mat-sidenav-container>
