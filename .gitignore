@@ -1,0 +1,43 @@
+node_modules/
+dist/
+
+# Ambiente e segredos (nunca versionar credenciais reais; usar .env.example)
+.env
+.env.*
+!.env.example
+
+# Prisma: client gerado (recriado por `prisma generate`)
+generated/
+
+# Angular
+.angular/
+.nx/
+
+# Testes e relatórios
+coverage/
+test-results/
+playwright-report/
+
+# Arquivos enviados em desenvolvimento (documentos de funcionários: dado pessoal)
+uploads/
+storage/
+
+# Dados locais do Docker e backups (podem conter dado pessoal)
+mysql-data/
+backups/
+*.sql.gz
+
+# Logs e temporários
+*.log
+npm-debug.log*
+.tmp/
+
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Configuração local do Claude Code (pessoal; pode conter permissões da máquina)
+.claude/settings.local.json

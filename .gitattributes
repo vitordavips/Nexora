@@ -1,0 +1,7 @@
+# Fim de linha LF em todo o repositório (Prettier e CI esperam LF; evita ruído no Windows).
+* text=auto eol=lf
+
+*.png binary
+*.ico binary
+*.woff binary
+*.woff2 binary
