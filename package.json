@@ -1,0 +1,28 @@
+{
+  "name": "nexora",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sistema de RH e Compras",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "backend",
+    "frontend",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:api": "npm run dev -w backend",
+    "dev:web": "npm start -w frontend",
+    "build": "npm run build -w backend -w frontend",
+    "typecheck": "npm run typecheck -w @nexora/shared -w backend",
+    "test": "npm test -w backend -w frontend",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "db:migrate": "npm run db:migrate -w backend",
+    "db:seed": "npm run db:seed -w backend"
+  },
+  "devDependencies": {
+    "prettier": "^3.8.1"
+  }
+}
